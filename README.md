@@ -70,6 +70,16 @@ tbody tr:hover{background:#f8fafc}
 .btn-green{background:#16a34a}
 .btn-gray{background:#64748b}
 .btn-blue{background:#2563eb}
+.btn-edit{background:#2563eb;padding:8px 12px;font-size:13px}
+.btn-delete{background:#dc2626;padding:8px 12px;font-size:13px}
+
+/* NEW MACHINE DELETE BUTTON */
+.btn-machine-delete{
+    background:#dc2626;
+    padding:11px 13px;
+    font-size:14px;
+}
+
 .back-button{margin-bottom:18px}
 
 .machine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:20px;margin-bottom:25px}
@@ -83,7 +93,7 @@ tbody tr:hover{background:#f8fafc}
 .machine-actions{display:flex;gap:8px;flex-wrap:wrap}
 .machine-description{line-height:1.7;color:#475569;margin:10px 0 18px}
 
-/* STOCK MANAGEMENT HEADING */
+/* STOCK MANAGEMENT */
 .stock-heading-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .stock-heading-row .page-heading{margin:0;flex:1;min-width:250px}
 .add-part-button{background:#16a34a;padding:13px 20px;font-size:15px;white-space:nowrap}
@@ -102,6 +112,21 @@ outline:2px solid #fed7aa;border-color:#ea580c
 .stock-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:15px}
 .stock-toolbar h3{margin:0}
 .search-box{max-width:370px;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;margin:15px 0}
+
+/* MACHINE SPARE PARTS HEADING AND FORM */
+.parts-heading-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+.parts-heading-row .page-heading{margin:0;flex:1}
+.parts-heading-row .btn{white-space:nowrap}
+.edit-form-panel{border-top:4px solid #2563eb}
+.form-note{color:#64748b;font-size:13px;margin-top:5px}
+.action-cell{white-space:nowrap}
 
 /* COMPANY INFORMATION */
 .company-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:25px;align-items:stretch;margin-bottom:25px}
@@ -188,11 +213,13 @@ outline:2px solid #fed7aa;border-color:#ea580c
 .map-link{text-align:center}
 .stock-heading-row{align-items:flex-start}
 .add-part-button{width:auto}
+.parts-heading-row{align-items:flex-start}
 }
 @media(max-width:400px){
 .dashboard-cards{grid-template-columns:1fr}
 .nav-btn{font-size:13px;padding:9px}
 .add-part-button{width:100%}
+.parts-heading-row .btn{width:100%}
 }
 </style>
 </head>
@@ -263,86 +290,37 @@ outline:2px solid #fed7aa;border-color:#ea580c
 <section class="page" id="stock">
 
     <div id="machineView">
-
-        <!-- STOCK HEADING AND ADD BUTTON -->
         <div class="stock-heading-row">
             <div class="page-heading">
                 <h2>Stock Management</h2>
                 <p>Select a machine below to view its existing spare parts inventory.</p>
             </div>
 
-            <button class="btn add-part-button" type="button" onclick="toggleAddPartForm()">
-                ＋ Add Machine Parts
+            <button class="btn add-part-button" type="button" onclick="toggleAddMachineForm()">
+                ＋ Add Machine
             </button>
         </div>
 
-        <!-- ADD SPARE PART FORM -->
-        <div class="panel add-part-panel" id="addPartPanel" hidden>
-            <h3>➕ Add New Machine Spare Part</h3>
-
-            <form id="addPartForm">
+        <div class="panel add-part-panel" id="addMachinePanel" hidden>
+            <h3>➕ Add New Machine</h3>
+            <form id="addMachineForm">
                 <div class="form-grid">
-
                     <div class="form-group">
-                        <label for="newPartMachine">Select Machine *</label>
-                        <select id="newPartMachine" required></select>
+                        <label for="newMachineName">Machine Name *</label>
+                        <input type="text" id="newMachineName" placeholder="Enter machine name" required>
                     </div>
-
                     <div class="form-group">
-                        <label for="newPartName">Spare Part Name *</label>
-                        <input type="text" id="newPartName" placeholder="Enter spare part name" required>
+                        <label for="newMachineDescription">Description *</label>
+                        <textarea id="newMachineDescription" rows="3" placeholder="Enter machine description" required></textarea>
                     </div>
-
-                    <div class="form-group">
-                        <label for="newPartSKU">SKU / Product Code *</label>
-                        <input type="text" id="newPartSKU" placeholder="Example: PAC-032" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartSpecification">Specification</label>
-                        <input type="text" id="newPartSpecification" placeholder="Enter size or specification">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartRack">Rack Number</label>
-                        <input type="text" id="newPartRack" placeholder="Enter rack number">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartShelf">Shelf Number</label>
-                        <input type="text" id="newPartShelf" placeholder="Enter shelf number">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartBin">Bin Location</label>
-                        <input type="text" id="newPartBin" placeholder="Enter bin location">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartPrice">Price (₹)</label>
-                        <input type="number" id="newPartPrice" min="0" step="0.01" value="0" placeholder="Enter price">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartQuantity">Available Quantity *</label>
-                        <input type="number" id="newPartQuantity" min="0" step="1" placeholder="Enter quantity" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="newPartMinimum">Minimum Stock Alert Level</label>
-                        <input type="number" id="newPartMinimum" min="0" step="1" placeholder="Optional minimum quantity">
-                    </div>
-
                 </div>
-
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-green">💾 Save Spare Part</button>
-                    <button type="button" class="btn btn-gray" onclick="closeAddPartForm()">Cancel</button>
+                    <button type="submit" class="btn btn-green">💾 Save Machine</button>
+                    <button type="button" class="btn btn-gray" onclick="closeAddMachineForm()">Cancel</button>
                 </div>
             </form>
         </div>
 
-        <!-- MACHINE LIST -->
         <div class="panel">
             <h3>⚙️ All Machines</h3>
             <div class="machine-grid" id="machineGrid"></div>
@@ -353,9 +331,76 @@ outline:2px solid #fed7aa;border-color:#ea580c
     <div id="partsView" hidden>
         <button class="btn btn-gray back-button" type="button" onclick="backToMachines()">← Back to Machines</button>
 
-        <div class="page-heading">
-            <h2 id="selectedMachineTitle">Machine Spare Parts</h2>
-            <p id="selectedMachineDescription" class="machine-description"></p>
+        <div class="parts-heading-row">
+            <div class="page-heading">
+                <h2 id="selectedMachineTitle">Machine Spare Parts</h2>
+                <p id="selectedMachineDescription" class="machine-description"></p>
+            </div>
+
+            <button class="btn btn-green" type="button" onclick="toggleAddSparePartForm()">
+                ＋ Add Spare Part
+            </button>
+        </div>
+
+        <!-- ADD / EDIT SPARE PART FORM -->
+        <div class="panel edit-form-panel" id="sparePartFormPanel" hidden>
+            <h3 id="sparePartFormTitle">➕ Add New Spare Part</h3>
+
+            <form id="sparePartForm">
+                <input type="hidden" id="editingProductId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="sparePartName">Product Name *</label>
+                        <input type="text" id="sparePartName" placeholder="Enter spare part name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartSKU">SKU *</label>
+                        <input type="text" id="sparePartSKU" placeholder="Enter SKU / Product Code" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartSpecification">Specification</label>
+                        <input type="text" id="sparePartSpecification" placeholder="Enter specification">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartRack">Rack Number</label>
+                        <input type="text" id="sparePartRack" placeholder="Enter rack number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartShelf">Shelf Number</label>
+                        <input type="text" id="sparePartShelf" placeholder="Enter shelf number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartBin">Bin Location</label>
+                        <input type="text" id="sparePartBin" placeholder="Enter bin location">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartPrice">Price (₹)</label>
+                        <input type="number" id="sparePartPrice" min="0" step="0.01" placeholder="Enter price">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartQuantity">Quantity *</label>
+                        <input type="number" id="sparePartQuantity" min="0" step="1" placeholder="Enter quantity" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sparePartMinimum">Minimum Stock Alert Level</label>
+                        <input type="number" id="sparePartMinimum" min="0" step="1" placeholder="Enter minimum quantity">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-green" id="saveSparePartButton">💾 Save Spare Part</button>
+                    <button type="button" class="btn btn-gray" onclick="closeSparePartForm()">Cancel</button>
+                </div>
+            </form>
         </div>
 
         <div class="panel">
@@ -380,6 +425,7 @@ outline:2px solid #fed7aa;border-color:#ea580c
                             <th>Price</th>
                             <th>Quantity</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody id="productTable"></tbody>
@@ -716,128 +762,62 @@ function showPage(pageId,button){
     }
 }
 
-/* SHOW / HIDE ADD SPARE PART FORM */
-function toggleAddPartForm(){
-    const panel=document.getElementById("addPartPanel");
+/* ADD MACHINE FORM */
+function toggleAddMachineForm(){
+    const panel=document.getElementById("addMachinePanel");
     panel.hidden=!panel.hidden;
 
     if(!panel.hidden){
-        renderNewPartMachineOptions();
-
-        if(selectedMachineId){
-            document.getElementById("newPartMachine").value=selectedMachineId;
-        }
-
         panel.scrollIntoView({behavior:"smooth",block:"start"});
-        document.getElementById("newPartName").focus();
+        document.getElementById("newMachineName").focus();
     }
 }
 
-function closeAddPartForm(){
-    document.getElementById("addPartPanel").hidden=true;
-    document.getElementById("addPartForm").reset();
-    document.getElementById("newPartPrice").value=0;
-
-    if(selectedMachineId){
-        document.getElementById("newPartMachine").value=selectedMachineId;
-    }
+function closeAddMachineForm(){
+    document.getElementById("addMachinePanel").hidden=true;
+    document.getElementById("addMachineForm").reset();
 }
 
-/* MACHINE OPTIONS FOR NEW SPARE PART */
-function renderNewPartMachineOptions(){
-    const select=document.getElementById("newPartMachine");
-    const previous=select.value;
-
-    select.innerHTML='<option value="">Select Machine</option>';
-
-    machines.forEach(machine=>{
-        const option=document.createElement("option");
-        option.value=machine.id;
-        option.textContent=machine.name;
-        select.appendChild(option);
-    });
-
-    if(selectedMachineId && machines.some(m=>m.id===selectedMachineId)){
-        select.value=selectedMachineId;
-    }else if(machines.some(m=>m.id===previous)){
-        select.value=previous;
-    }
-}
-
-/* ADD NEW SPARE PART */
-document.getElementById("addPartForm").addEventListener("submit",function(e){
+/* ADD NEW MACHINE */
+document.getElementById("addMachineForm").addEventListener("submit",function(e){
     e.preventDefault();
 
-    const machineId=document.getElementById("newPartMachine").value;
-    const name=document.getElementById("newPartName").value.trim();
-    const sku=document.getElementById("newPartSKU").value.trim();
-    const specification=document.getElementById("newPartSpecification").value.trim();
-    const rackNumber=document.getElementById("newPartRack").value.trim();
-    const shelfNumber=document.getElementById("newPartShelf").value.trim();
-    const binLocation=document.getElementById("newPartBin").value.trim();
-    const price=Number(document.getElementById("newPartPrice").value||0);
-    const quantity=Number(document.getElementById("newPartQuantity").value);
-    const minimumInput=document.getElementById("newPartMinimum").value;
-    const minimum=minimumInput===""?null:Number(minimumInput);
+    const name=document.getElementById("newMachineName").value.trim();
+    const description=document.getElementById("newMachineDescription").value.trim();
 
-    if(!machines.some(m=>m.id===machineId)){
-        alert("Please select a machine.");
+    if(!name||!description){
+        alert("Please enter the machine name and description.");
         return;
     }
 
-    if(!name||!sku){
-        alert("Please enter the spare part name and SKU.");
+    const duplicate=machines.some(machine=>
+        machine.name.toLowerCase()===name.toLowerCase()
+    );
+
+    if(duplicate){
+        alert("This machine already exists. Please enter a different machine name.");
         return;
     }
 
-    if(products.some(p=>(p.sku||"").toLowerCase()===sku.toLowerCase())){
-        alert("This SKU already exists. Please enter a different SKU.");
-        return;
-    }
+    const machineId="MACHINE"+Date.now();
 
-    if(!Number.isInteger(quantity)||quantity<0){
-        alert("Please enter a valid whole-number quantity.");
-        return;
-    }
-
-    if(!Number.isFinite(price)||price<0){
-        alert("Please enter a valid price.");
-        return;
-    }
-
-    if(minimum!==null&&(!Number.isInteger(minimum)||minimum<0)){
-        alert("Please enter a valid minimum stock quantity.");
-        return;
-    }
-
-    const newProduct={
-        id:"PAC"+Date.now(),
-        name,
-        sku,
-        price,
-        quantity,
-        minimum,
-        specification,
-        machineId,
-        rackNumber,
-        shelfNumber,
-        binLocation
+    const newMachine={
+        id:machineId,
+        name:name,
+        code:machineId,
+        description:description
     };
 
-    products.push(newProduct);
+    machines.push(newMachine);
 
     if(!saveAll()){
-        products.pop();
+        machines.pop();
         return;
     }
 
-    alert("New spare part added successfully!");
-
-    closeAddPartForm();
+    alert("New machine added successfully!");
+    closeAddMachineForm();
     renderAll();
-
-    /* Open the machine where the new part was added */
-    openMachine(machineId);
 });
 
 /* DISPLAY MACHINE CARDS */
@@ -874,8 +854,14 @@ function renderMachines(){
                 </div>
 
                 <div class="machine-actions">
-                    <button class="btn" onclick="openMachine('${machine.id}')">
+                    <button class="btn" type="button"
+                        onclick="openMachine('${machine.id}')">
                         View Spare Parts
+                    </button>
+
+                    <button class="btn btn-machine-delete" type="button"
+                        onclick="deleteMachine('${machine.id}')">
+                        🗑 Delete Machine
                     </button>
                 </div>
             </div>
@@ -883,12 +869,64 @@ function renderMachines(){
     }).join("");
 }
 
+/* DELETE MACHINE */
+function deleteMachine(machineId){
+
+    const machineIndex=machines.findIndex(m=>m.id===machineId);
+
+    if(machineIndex===-1){
+        alert("Machine not found.");
+        return;
+    }
+
+    const machine=machines[machineIndex];
+
+    const machineProducts=products.filter(
+        p=>p.machineId===machineId
+    );
+
+    if(machineProducts.length>0){
+        alert(
+            "Cannot delete "+machine.name+
+            " because it has "+machineProducts.length+
+            " spare part(s) assigned to it. "+
+            "Please move or remove those spare parts first."
+        );
+        return;
+    }
+
+    const confirmed=confirm(
+        "Are you sure you want to delete "+machine.name+
+        "?\n\nMachine Code: "+machine.code+
+        "\n\nThis machine will be removed from the inventory."
+    );
+
+    if(!confirmed)return;
+
+    machines.splice(machineIndex,1);
+
+    if(!saveAll()){
+        machines.splice(machineIndex,0,machine);
+        return;
+    }
+
+    if(selectedMachineId===machineId){
+        backToMachines();
+    }
+
+    renderAll();
+
+    alert(machine.name+" deleted successfully!");
+}
+
 /* OPEN MACHINE STOCK */
 function openMachine(id){
     const machine=machines.find(m=>m.id===id);
     if(!machine)return;
 
-    closeAddPartForm();
+    closeAddMachineForm();
+    closeSparePartForm();
+
     selectedMachineId=id;
 
     document.getElementById("machineView").hidden=true;
@@ -904,12 +942,221 @@ function openMachine(id){
 
 /* BACK TO MACHINES */
 function backToMachines(){
-    closeAddPartForm();
+    closeAddMachineForm();
+    closeSparePartForm();
+
     selectedMachineId=null;
     document.getElementById("machineView").hidden=false;
     document.getElementById("partsView").hidden=true;
+
     renderMachines();
 }
+
+/* ADD SPARE PART FORM */
+function toggleAddSparePartForm(){
+    const panel=document.getElementById("sparePartFormPanel");
+
+    if(panel.hidden){
+        openNewSparePartForm();
+    }else{
+        closeSparePartForm();
+    }
+}
+
+function openNewSparePartForm(){
+    document.getElementById("sparePartForm").reset();
+    document.getElementById("editingProductId").value="";
+    document.getElementById("sparePartFormTitle").textContent="➕ Add New Spare Part";
+    document.getElementById("saveSparePartButton").textContent="💾 Save Spare Part";
+
+    const quantityInput=document.getElementById("sparePartQuantity");
+    quantityInput.required=true;
+    quantityInput.value="";
+
+    const panel=document.getElementById("sparePartFormPanel");
+    panel.hidden=false;
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+
+    document.getElementById("sparePartName").focus();
+}
+
+function closeSparePartForm(){
+    const panel=document.getElementById("sparePartFormPanel");
+    const form=document.getElementById("sparePartForm");
+
+    if(panel)panel.hidden=true;
+    if(form)form.reset();
+
+    const editingId=document.getElementById("editingProductId");
+    if(editingId)editingId.value="";
+}
+
+/* EDIT EXISTING SPARE PART */
+function editSparePart(productId){
+    const product=products.find(p=>p.id===productId);
+    if(!product)return;
+
+    document.getElementById("editingProductId").value=product.id;
+    document.getElementById("sparePartName").value=product.name||"";
+    document.getElementById("sparePartSKU").value=product.sku||"";
+    document.getElementById("sparePartSpecification").value=product.specification||"";
+    document.getElementById("sparePartRack").value=product.rackNumber||"";
+    document.getElementById("sparePartShelf").value=product.shelfNumber||"";
+    document.getElementById("sparePartBin").value=product.binLocation||"";
+    document.getElementById("sparePartPrice").value=product.price??0;
+    document.getElementById("sparePartQuantity").value=product.quantity===null?"":product.quantity;
+    document.getElementById("sparePartMinimum").value=product.minimum??"";
+
+    document.getElementById("sparePartFormTitle").textContent="✏️ Edit Spare Part";
+    document.getElementById("saveSparePartButton").textContent="💾 Update Spare Part";
+
+    const panel=document.getElementById("sparePartFormPanel");
+    panel.hidden=false;
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+
+    document.getElementById("sparePartName").focus();
+}
+
+/* DELETE SPARE PART */
+function deleteSparePart(productId){
+    const productIndex=products.findIndex(p=>p.id===productId);
+
+    if(productIndex===-1){
+        alert("Spare part not found.");
+        return;
+    }
+
+    const product=products[productIndex];
+
+    const confirmed=confirm(
+        "Are you sure you want to delete \""+product.name+"\"?\n\nThis spare part will be removed from the inventory."
+    );
+
+    if(!confirmed)return;
+
+    products.splice(productIndex,1);
+
+    if(!saveAll()){
+        products.splice(productIndex,0,product);
+        return;
+    }
+
+    closeSparePartForm();
+    renderAll();
+
+    alert("Spare part deleted successfully!");
+}
+
+/* SAVE NEW OR UPDATED SPARE PART */
+document.getElementById("sparePartForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    if(!selectedMachineId){
+        alert("Please select a machine first.");
+        return;
+    }
+
+    const editingId=document.getElementById("editingProductId").value;
+    const name=document.getElementById("sparePartName").value.trim();
+    const sku=document.getElementById("sparePartSKU").value.trim();
+    const specification=document.getElementById("sparePartSpecification").value.trim();
+    const rackNumber=document.getElementById("sparePartRack").value.trim();
+    const shelfNumber=document.getElementById("sparePartShelf").value.trim();
+    const binLocation=document.getElementById("sparePartBin").value.trim();
+    const priceValue=document.getElementById("sparePartPrice").value;
+    const quantityValue=document.getElementById("sparePartQuantity").value;
+    const minimumValue=document.getElementById("sparePartMinimum").value;
+
+    if(!name||!sku||quantityValue===""){
+        alert("Please enter Product Name, SKU and Quantity.");
+        return;
+    }
+
+    const price=priceValue===""?0:Number(priceValue);
+    const quantity=Number(quantityValue);
+    const minimum=minimumValue===""?null:Number(minimumValue);
+
+    if(!Number.isFinite(price)||price<0){
+        alert("Please enter a valid price.");
+        return;
+    }
+
+    if(!Number.isInteger(quantity)||quantity<0){
+        alert("Please enter a valid whole-number quantity.");
+        return;
+    }
+
+    if(minimum!==null&&(!Number.isInteger(minimum)||minimum<0)){
+        alert("Please enter a valid minimum stock level.");
+        return;
+    }
+
+    const duplicateSKU=products.some(p=>
+        p.sku.toLowerCase()===sku.toLowerCase()&&p.id!==editingId
+    );
+
+    if(duplicateSKU){
+        alert("This SKU already exists. Please use a different SKU.");
+        return;
+    }
+
+    if(editingId){
+        const product=products.find(p=>p.id===editingId);
+
+        if(!product){
+            alert("The spare part could not be found.");
+            return;
+        }
+
+        const oldProduct={...product};
+
+        Object.assign(product,{
+            name,
+            sku,
+            specification,
+            rackNumber,
+            shelfNumber,
+            binLocation,
+            price,
+            quantity,
+            minimum
+        });
+
+        if(!saveAll()){
+            Object.assign(product,oldProduct);
+            return;
+        }
+
+        alert("Spare part updated successfully!");
+    }else{
+        const newProduct={
+            id:"PAC"+Date.now(),
+            name,
+            sku,
+            specification,
+            rackNumber,
+            shelfNumber,
+            binLocation,
+            price,
+            quantity,
+            minimum,
+            machineId:selectedMachineId
+        };
+
+        products.push(newProduct);
+
+        if(!saveAll()){
+            products.pop();
+            return;
+        }
+
+        alert("New spare part added successfully!");
+    }
+
+    closeSparePartForm();
+    renderAll();
+    renderProducts();
+});
 
 /* STOCK STATUS */
 function getStatus(product){
@@ -947,7 +1194,7 @@ function renderProducts(){
     );
 
     if(!filtered.length){
-        table.innerHTML=emptyRow("No spare parts found for this machine.",10);
+        table.innerHTML=emptyRow("No spare parts found for this machine.",11);
         return;
     }
 
@@ -963,6 +1210,10 @@ function renderProducts(){
             <td>${money(p.price)}</td>
             <td>${p.quantity===null?"Not Confirmed":p.quantity}</td>
             <td>${getStatus(p)}</td>
+            <td class="action-cell">
+                <button class="btn btn-edit" onclick="editSparePart('${p.id}')">✏️ Edit</button>
+                <button class="btn btn-delete" onclick="deleteSparePart('${p.id}')">🗑 Delete</button>
+            </td>
         </tr>
     `).join("");
 }
@@ -1243,7 +1494,6 @@ function renderAll(){
     renderTransactions();
     renderDashboard();
     renderTransactionOptions();
-    renderNewPartMachineOptions();
 }
 
 renderAll();
